@@ -22,6 +22,7 @@ RELEASE_NOTES_v1.0.0.md
 npm-debug.log*
 .DS_Store
 Thumbs.db
+*.mp4
 
 # IDE (keep .vscode/extensions.json and launch.json if needed)
 .vscode-test/

@@ -25,6 +25,22 @@
 
 ---
 
+## Visual Walkthrough
+
+### 1. Native VS Code Extension + Live Split-Screen Store Sync
+![FlagLens VS Code CodeLens and Live Demo Store Sync](docs/images/vscode-live-sync.png)
+
+### 2. Missing-Flag Quick-Fix Diagnostics & Production Safety Guardrails
+![FlagLens Quick-Fix Diagnostics and Production Guardrail](docs/images/guardrails-and-quickfix.png)
+
+### 3. Live Self-Hosted Flagsmith Experimentation Results (PostgreSQL Warehouse)
+![FlagLens Self-Hosted Flagsmith Experimentation Results](docs/images/experiment-results.png)
+
+### 4. 1-Click Self-Hosted AI-Agent MCP Bridge & Track 04 Skill Token Benchmark
+![FlagLens MCP Bridge and Track 04 Skill Benchmark](docs/images/mcp-and-skill-benchmark.png)
+
+---
+
 ## Architecture
 
 ```mermaid
