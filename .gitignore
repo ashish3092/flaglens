@@ -14,6 +14,8 @@ apps/demo-store/.env
 .flaglens-state.json
 agent-configs/*.local.json
 agent-configs/*.local.yaml
+DEMO_SCRIPT.md
+RELEASE_NOTES_v1.0.0.md
 
 # Logs & OS
 *.log

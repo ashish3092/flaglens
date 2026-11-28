@@ -18,6 +18,7 @@
     "bootstrap": "node scripts/bootstrap.mjs",
     "setup": "node scripts/docker-run.mjs compose up -d && node scripts/bootstrap.mjs",
     "simulate": "node scripts/simulate-traffic.mjs",
+    "benchmark:tokens": "node scripts/benchmark-skill-tokens.mjs",
     "dev:demo": "npm --workspace @flaglens/demo-store run dev",
     "build:client": "npm --workspace @flaglens/flagsmith-client run build",
     "build:ext": "npm --workspace vscode-flaglens run build",
