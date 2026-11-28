@@ -1,0 +1,29 @@
+{
+  "name": "flaglens-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "FlagLens — Self-Hosted Open Source Flagsmith DevKit, Native VS Code Extension & AI-Agent Experimentation Toolkit (Toggle Wars Track 3)",
+  "license": "MIT",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "up": "docker compose up -d",
+    "down": "docker compose down",
+    "reset": "docker compose down -v",
+    "bootstrap": "node scripts/bootstrap.mjs",
+    "setup": "docker compose up -d && node scripts/bootstrap.mjs",
+    "simulate": "node scripts/simulate-traffic.mjs",
+    "dev:demo": "npm --workspace @flaglens/demo-store run dev",
+    "build:client": "npm --workspace @flaglens/flagsmith-client run build",
+    "build:ext": "npm --workspace vscode-flaglens run build",
+    "build:demo": "npm --workspace @flaglens/demo-store run build",
+    "build": "npm run build:client && npm run build:ext && npm run build:demo",
+    "package:vsix": "npm --workspace vscode-flaglens run package",
+    "test": "npm --workspace @flaglens/flagsmith-client run test && npm --workspace vscode-flaglens run test"
+  }
+}

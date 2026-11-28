@@ -1,0 +1,13 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "flagsmith-selfhosted": {
+      "type": "remote",
+      "url": "http://localhost:8000/mcp/",
+      "headers": {
+        "Authorization": "Api-Key YOUR_SELF_HOSTED_FLAGSMITH_MASTER_KEY"
+      },
+      "enabled": true
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "name": "@flaglens/flagsmith-client",
+  "version": "1.0.0",
+  "description": "Typed TypeScript client for self-hosted Flagsmith Management API, Experimentation, and cross-environment drift analysis",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "node --test test/*.test.mjs"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.2"
+  }
+}

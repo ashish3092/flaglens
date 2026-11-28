@@ -1,0 +1,38 @@
+{
+  "name": "FlagLens — Self-Hosted Flagsmith DevKit",
+  "image": "mcr.microsoft.com/devcontainers/typescript-node:22",
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {
+      "version": "latest",
+      "moby": true
+    },
+    "ghcr.io/devcontainers/features/github-cli:1": {}
+  },
+  "forwardPorts": [8000, 8001, 5173],
+  "portsAttributes": {
+    "8000": {
+      "label": "Flagsmith OSS Dashboard & API",
+      "onAutoForward": "notify"
+    },
+    "8001": {
+      "label": "Flagsmith Task Processor",
+      "onAutoForward": "silent"
+    },
+    "5173": {
+      "label": "FlagLens Demo Store (React)",
+      "onAutoForward": "openBrowser"
+    }
+  },
+  "postCreateCommand": "npm install && npm run build && npm run package:vsix",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "dbaeumer.vscode-eslint",
+        "esbenp.prettier-vscode"
+      ],
+      "settings": {
+        "flaglens.apiUrl": "http://localhost:8000"
+      }
+    }
+  }
+}

@@ -1,0 +1,8 @@
+extensions:
+  flagsmith-selfhosted:
+    name: Flagsmith Self-Hosted
+    type: streamable_http
+    uri: http://localhost:8000/mcp/
+    headers:
+      Authorization: "Api-Key YOUR_SELF_HOSTED_FLAGSMITH_MASTER_KEY"
+    enabled: true

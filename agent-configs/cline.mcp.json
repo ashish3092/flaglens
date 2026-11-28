@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "flagsmith-selfhosted": {
+      "url": "http://localhost:8000/mcp/",
+      "transport": "streamable-http",
+      "headers": {
+        "Authorization": "Api-Key YOUR_SELF_HOSTED_FLAGSMITH_MASTER_KEY"
+      },
+      "autoApprove": [
+        "list_projects",
+        "list_environments",
+        "list_features"
+      ]
+    }
+  }
+}

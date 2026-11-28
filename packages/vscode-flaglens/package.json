@@ -1,0 +1,209 @@
+{
+  "name": "vscode-flaglens",
+  "displayName": "FlagLens — Self-Hosted Flagsmith Studio",
+  "description": "Live inline feature flags, cross-environment drift detection, Bayesian Experimentation telemetry, and AI-Agent MCP bridge for self-hosted open-source Flagsmith.",
+  "version": "1.0.0",
+  "publisher": "flaglens",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ashish3092/flaglens"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other",
+    "Visualization",
+    "Testing"
+  ],
+  "keywords": [
+    "flagsmith",
+    "feature-flags",
+    "ab-testing",
+    "experimentation",
+    "self-hosted",
+    "mcp"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "flaglens",
+          "title": "FlagLens",
+          "icon": "media/flaglens-icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "flaglens": [
+        {
+          "id": "flaglens.flagsView",
+          "name": "Flags & Drift"
+        },
+        {
+          "id": "flaglens.experimentsView",
+          "name": "Experiments"
+        },
+        {
+          "id": "flaglens.agentsView",
+          "name": "Self-Hosted & AI Agents"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "flaglens.refresh",
+        "title": "FlagLens: Refresh Flags & Experiments",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "flaglens.configure",
+        "title": "FlagLens: Configure Self-Hosted Flagsmith Connection",
+        "icon": "$(plug)"
+      },
+      {
+        "command": "flaglens.toggleFlag",
+        "title": "FlagLens: Toggle Flag",
+        "icon": "$(symbol-boolean)"
+      },
+      {
+        "command": "flaglens.editValue",
+        "title": "FlagLens: Edit Remote Config Value",
+        "icon": "$(edit)"
+      },
+      {
+        "command": "flaglens.promoteToProd",
+        "title": "FlagLens: Promote Flag to Production (Guarded)",
+        "icon": "$(rocket)"
+      },
+      {
+        "command": "flaglens.createFlag",
+        "title": "FlagLens: Create Flag in Self-Hosted Flagsmith",
+        "icon": "$(add)"
+      },
+      {
+        "command": "flaglens.simulateTraffic",
+        "title": "FlagLens: Simulate Experiment Traffic",
+        "icon": "$(beaker)"
+      },
+      {
+        "command": "flaglens.viewExperimentResults",
+        "title": "FlagLens: Inspect Live Experiment Results",
+        "icon": "$(graph)"
+      },
+      {
+        "command": "flaglens.exportMcp",
+        "title": "FlagLens: Export Self-Hosted MCP Config for AI Agents",
+        "icon": "$(sparkle)"
+      },
+      {
+        "command": "flaglens.openDashboard",
+        "title": "FlagLens: Open Self-Hosted Flagsmith Dashboard",
+        "icon": "$(link-external)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "flaglens.refresh",
+          "when": "view == flaglens.flagsView || view == flaglens.experimentsView",
+          "group": "navigation"
+        },
+        {
+          "command": "flaglens.createFlag",
+          "when": "view == flaglens.flagsView",
+          "group": "navigation"
+        },
+        {
+          "command": "flaglens.configure",
+          "when": "view == flaglens.flagsView",
+          "group": "navigation"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "flaglens.toggleFlag",
+          "when": "view == flaglens.flagsView && viewItem == flagEnvState",
+          "group": "inline"
+        },
+        {
+          "command": "flaglens.editValue",
+          "when": "view == flaglens.flagsView && viewItem == flagEnvState",
+          "group": "inline"
+        },
+        {
+          "command": "flaglens.promoteToProd",
+          "when": "view == flaglens.flagsView && viewItem == flagRoot",
+          "group": "inline"
+        },
+        {
+          "command": "flaglens.simulateTraffic",
+          "when": "view == flaglens.experimentsView && viewItem == experimentItem",
+          "group": "inline"
+        },
+        {
+          "command": "flaglens.viewExperimentResults",
+          "when": "view == flaglens.experimentsView && viewItem == experimentItem",
+          "group": "inline"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "FlagLens (Self-Hosted Flagsmith)",
+      "properties": {
+        "flaglens.apiUrl": {
+          "type": "string",
+          "default": "http://localhost:8000",
+          "description": "Base URL of your self-hosted open-source Flagsmith instance."
+        },
+        "flaglens.apiToken": {
+          "type": "string",
+          "default": "",
+          "description": "Flagsmith Organisation API Key or User Token (auto-discovered from .flaglens.json if empty)."
+        },
+        "flaglens.authScheme": {
+          "type": "string",
+          "enum": ["Api-Key", "Token"],
+          "default": "Token",
+          "description": "Authorization header scheme for self-hosted Flagsmith API."
+        },
+        "flaglens.projectId": {
+          "type": "number",
+          "default": 0,
+          "description": "Optional Flagsmith project ID (0 uses first available or .flaglens.json)."
+        },
+        "flaglens.defaultEnvironment": {
+          "type": "string",
+          "default": "Development",
+          "description": "Primary environment used for inline CodeLens quick-toggle."
+        },
+        "flaglens.pollIntervalSeconds": {
+          "type": "number",
+          "default": 15,
+          "description": "Auto-refresh interval in seconds (0 disables polling)."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "tsc --noEmit && esbuild src/extension.ts --bundle --platform=node --format=cjs --external:vscode --outfile=dist/extension.js --sourcemap && esbuild src/flagParser.ts --bundle --platform=node --format=esm --outfile=dist/flagParser.mjs",
+    "test": "node --test test/*.test.mjs",
+    "package": "npm run build && vsce package --no-dependencies --allow-missing-repository -o ../../flaglens-1.0.0.vsix"
+  },
+  "dependencies": {
+    "@flaglens/flagsmith-client": "^1.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.10",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^3.3.2",
+    "esbuild": "^0.25.1",
+    "typescript": "^5.8.2"
+  }
+}

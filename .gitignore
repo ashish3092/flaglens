@@ -1,0 +1,25 @@
+# Dependencies & builds
+node_modules/
+dist/
+out/
+build/
+*.vsix
+*.tsbuildinfo
+
+# Environment & generated secrets
+.env
+.env.local
+apps/demo-store/.env
+.flaglens.json
+.flaglens-state.json
+agent-configs/*.local.json
+agent-configs/*.local.yaml
+
+# Logs & OS
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# IDE (keep .vscode/extensions.json and launch.json if needed)
+.vscode-test/
