@@ -543,7 +543,7 @@ async function setupExperimentation(token, devEnv, pricingFeature) {
         payload.experiment_rollout = {
           enabled: true,
           rollout_percentage: 100,
-          feature_state_value: { type: 'unicode', value: 'control_monthly_first' },
+          feature_state_value: { type: 'string', value: 'control_monthly_first' },
           multivariate_feature_state_values: mvOptions.map((opt) => ({
             multivariate_feature_option: opt.id,
             percentage_allocation: 50,

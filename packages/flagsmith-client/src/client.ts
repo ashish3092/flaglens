@@ -317,11 +317,15 @@ export class FlagsmithManagementClient {
     let variantExposed = 0;
     let variantConverted = 0;
 
+    // Keep timestamps within the most recent 2s window so they always fall after experiment.started_at
+    const windowStart = now - 2000;
+    const windowSpan = 1600;
+
     for (let i = 0; i < users; i++) {
       const isVariant = i % 2 === 1;
       const val = isVariant ? options.variantValue : options.controlValue;
       const id = `flaglens_sim_${runId}_${i + 1}`;
-      const ts = now - Math.floor(((users - i) / users) * 3600 * 1000) - 4000;
+      const ts = Math.floor(windowStart + (i / users) * windowSpan);
 
       events.push({
         event: '$flag_exposure',
@@ -345,7 +349,7 @@ export class FlagsmithManagementClient {
         events.push({
           event: options.conversionEvent,
           identifier: id,
-          timestamp: ts + 2500,
+          timestamp: Math.min(now, ts + 150),
           value: isVariant ? 149 : 29,
         });
       }

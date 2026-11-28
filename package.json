@@ -12,11 +12,11 @@
     "node": ">=20.0.0"
   },
   "scripts": {
-    "up": "docker compose up -d",
-    "down": "docker compose down",
-    "reset": "docker compose down -v",
+    "up": "node scripts/docker-run.mjs compose up -d",
+    "down": "node scripts/docker-run.mjs compose down",
+    "reset": "node scripts/docker-run.mjs compose down -v",
     "bootstrap": "node scripts/bootstrap.mjs",
-    "setup": "docker compose up -d && node scripts/bootstrap.mjs",
+    "setup": "node scripts/docker-run.mjs compose up -d && node scripts/bootstrap.mjs",
     "simulate": "node scripts/simulate-traffic.mjs",
     "dev:demo": "npm --workspace @flaglens/demo-store run dev",
     "build:client": "npm --workspace @flaglens/flagsmith-client run build",

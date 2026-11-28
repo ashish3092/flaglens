@@ -62,7 +62,34 @@ async function main() {
     `Conv. Rates : control=${Math.round(opts.controlRate * 100)}% vs variant=${Math.round(opts.variantRate * 100)}%\n`
   );
 
+  // Fetch experiment started_at so every simulated exposure falls strictly AFTER started_at
+  let minTs = Date.now() - 3000;
+  if (cfg.experimentId && cfg.apiToken) {
+    try {
+      const expRes = await fetch(
+        `${baseUrl}/api/v1/environments/${devEnvKey}/experiments/${cfg.experimentId}/`,
+        { headers: { Authorization: `${cfg.authScheme || 'Token'} ${cfg.apiToken}` } }
+      );
+      if (expRes.ok) {
+        const expData = await expRes.json();
+        if (expData?.started_at) {
+          const startedMs = Date.parse(expData.started_at);
+          if (!Number.isNaN(startedMs)) {
+            minTs = Math.max(Date.now() - 30 * 60 * 1000, startedMs + 500);
+          }
+        }
+      }
+    } catch {
+      // Fall back to recent 3s window
+    }
+  }
+
+  // Ensure a small positive window even right after experiment start
+  await new Promise((r) => setTimeout(r, 1200));
   const now = Date.now();
+  const safeMin = Math.min(minTs, now - 500);
+  const windowSpan = Math.max(100, now - 300 - safeMin);
+
   const events = [];
   let controlExposed = 0;
   let controlConverted = 0;
@@ -74,9 +101,7 @@ async function main() {
     const isVariant = i % 2 === 1;
     const variantValue = isVariant ? 'variant_annual_savings' : 'control_monthly_first';
     const userId = `togglewars_${runId}_u${i + 1}`;
-    // Spread timestamps across the last 2 hours (must be > 2020 and not in the future)
-    const offsetMs = Math.floor(((opts.users - i) / opts.users) * 2 * 60 * 60 * 1000);
-    const exposureTs = now - offsetMs - 5000;
+    const exposureTs = Math.floor(safeMin + (i / opts.users) * windowSpan);
 
     events.push({
       event: '$flag_exposure',
@@ -102,7 +127,7 @@ async function main() {
       events.push({
         event: 'checkout_completed',
         identifier: userId,
-        timestamp: exposureTs + 3500,
+        timestamp: Math.min(now, exposureTs + 150),
         value: isVariant ? 149 : 29,
         metadata: { variant: variantValue, currency: 'USD' },
       });
